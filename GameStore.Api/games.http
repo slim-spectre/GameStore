@@ -1,0 +1,37 @@
+GET http://localhost:5214/games
+
+
+###
+
+GET http://localhost:5214/games/3
+
+###
+
+POST http://localhost:5214/games
+Content-Type: application/json
+
+{
+    "name" : "Test game",
+    "genreId" : 1,
+    "price" : 69.00,
+    "releaseDate" : "2012-01-01"
+}
+
+###
+PUT http://localhost:5214/games/2
+Content-Type: application/json
+
+{
+     "name" : "Homeless vs Rich",
+    "genreId" : 1,
+    "price" : 61.00,
+    "releaseDate" : "2012-01-01"
+}
+
+###
+
+DELETE http://localhost:5214/games/3
+
+###
+
+GET http://localhost:5214/genres
