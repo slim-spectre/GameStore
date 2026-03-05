@@ -1,6 +1,9 @@
 using System;
+using System.Net.Sockets;
+using FluentValidation;
 using GameStore.Api.Data;
 using GameStore.Api.Dtos;
+using GameStore.Api.Mapping;
 using GameStore.Api.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,13 +19,7 @@ public static class GamesEndpoints
 
         group.MapGet("/", async (GameStoreContext dbContext) 
         => await dbContext.Games.Include(game => game.Genre).
-        Select(game => new GameSummaryDto(
-            game.Id,
-            game.Name,
-            game.Genre!.Name,
-            game.Price,
-            game.ReleaseDate
-        ))
+        Select(game => game.ToSummaryDto())
         .AsNoTracking()
         .ToListAsync());
 
@@ -31,48 +28,34 @@ public static class GamesEndpoints
 
             var game = await dbContext.Games.FindAsync(id);
 
-            return game is null ? Results.NotFound() : Results.Ok(
-                new GameDetailsDto(
-                    game.Id,
-                    game.Name,
-                    game.GenreId,
-                    game.Price,
-                    game.ReleaseDate
-                )
-            );
+            return game is null ? Results.NotFound() : Results.Ok(game.ToDetailsDto());
 
         }).WithName(GetGameEndpointName);
 
-        group.MapPost("/", async (CreateGameDto newGame, GameStoreContext dbContext) =>
+        group.MapPost("/", async (CreateGameDto newGame, GameStoreContext dbContext, IValidator<CreateGameDto> validator) =>
         {
-            Game game = new()
-            {
-                Name = newGame.Name,
-                GenreId = newGame.GenreId,
-                Price = newGame.Price,
-                ReleaseDate = newGame.ReleaseDate 
-            };
+            var result = await validator.ValidateAsync(newGame);
 
+            if(!result.IsValid) return Results.ValidationProblem(result.ToDictionary());
+
+            Game game = newGame.ToEntity();
             dbContext.Games.Add(game);
             await dbContext.SaveChangesAsync();
 
-            GameDetailsDto gameDto = new(
-               game.Id,
-               game.Name,
-               game.GenreId,
-               game.Price,
-               game.ReleaseDate  
-            );
-
-            return Results.CreatedAtRoute(GetGameEndpointName,
-            new {id = gameDto.Id},gameDto);
+            return Results.CreatedAtRoute(GetGameEndpointName,new {id = game.Id},game.ToDetailsDto());
 
         });
 
         group.MapPut("/{id}", async (int id,
         UpdateGameDto updatedGame,
-        GameStoreContext dbContext) =>
+        GameStoreContext dbContext,
+        IValidator<UpdateGameDto> validator) =>
         {
+
+            var result = await validator.ValidateAsync(updatedGame);
+
+
+            if(!result.IsValid) return Results.ValidationProblem(result.ToDictionary());
 
             var existingGame = await dbContext.Games.FindAsync(id);
 

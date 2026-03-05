@@ -11,9 +11,9 @@ POST http://localhost:5214/games
 Content-Type: application/json
 
 {
-    "name" : "Test game",
-    "genreId" : 1,
-    "price" : 69.00,
+    "name" : "Big game",
+    "genreId" : 2,
+    "price" : 1000.00,
     "releaseDate" : "2012-01-01"
 }
 
@@ -24,8 +24,8 @@ Content-Type: application/json
 {
      "name" : "Homeless vs Rich",
     "genreId" : 1,
-    "price" : 61.00,
-    "releaseDate" : "2012-01-01"
+    "price" : 102.00,
+    "releaseDate" : "2020-01-01"
 }
 
 ###

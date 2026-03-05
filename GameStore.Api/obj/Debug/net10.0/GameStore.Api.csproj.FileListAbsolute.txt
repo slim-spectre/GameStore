@@ -143,3 +143,8 @@ D:\Programming\C#\ASP\GameStore\GameStore.Api\bin\Debug\net10.0\runtimes\win-x64
 D:\Programming\C#\ASP\GameStore\GameStore.Api\bin\Debug\net10.0\runtimes\win-x86\native\e_sqlite3.dll
 D:\Programming\C#\ASP\GameStore\GameStore.Api\obj\Debug\net10.0\GameStore.Api.csproj.AssemblyReference.cache
 D:\Programming\C#\ASP\GameStore\GameStore.Api\obj\Debug\net10.0\GameStor.5118A84D.Up2Date
+D:\Programming\C#\ASP\GameStore\GameStore.Api\bin\Debug\net10.0\FluentValidation.dll
+D:\Programming\C#\ASP\GameStore\GameStore.Api\bin\Debug\net10.0\FluentValidation.AspNetCore.dll
+D:\Programming\C#\ASP\GameStore\GameStore.Api\bin\Debug\net10.0\FluentValidation.DependencyInjectionExtensions.dll
+D:\Programming\C#\ASP\GameStore\GameStore.Api\obj\Debug\net10.0\GameStore.Api.MvcApplicationPartsAssemblyInfo.cs
+D:\Programming\C#\ASP\GameStore\GameStore.Api\obj\Debug\net10.0\GameStore.Api.sourcelink.json

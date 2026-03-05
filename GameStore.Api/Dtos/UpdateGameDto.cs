@@ -7,4 +7,4 @@ public record UpdateGameDto(
     [Range(1,50)] int GenreId,
     [Range(1,100)] decimal Price,
     DateOnly ReleaseDate
-);
+) : IGameDto;
