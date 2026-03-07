@@ -84,6 +84,6 @@ public static class GamesEndpoints
                             .ExecuteDeleteAsync();
 
             return Results.NoContent(); 
-        });
+        }).RequireAuthorization();
     }
 }

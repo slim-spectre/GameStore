@@ -148,3 +148,12 @@ D:\Programming\C#\ASP\GameStore\GameStore.Api\bin\Debug\net10.0\FluentValidation
 D:\Programming\C#\ASP\GameStore\GameStore.Api\bin\Debug\net10.0\FluentValidation.DependencyInjectionExtensions.dll
 D:\Programming\C#\ASP\GameStore\GameStore.Api\obj\Debug\net10.0\GameStore.Api.MvcApplicationPartsAssemblyInfo.cs
 D:\Programming\C#\ASP\GameStore\GameStore.Api\obj\Debug\net10.0\GameStore.Api.sourcelink.json
+D:\Programming\C#\ASP\GameStore\GameStore.Api\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\Programming\C#\ASP\GameStore\GameStore.Api\bin\Debug\net10.0\Microsoft.IdentityModel.Abstractions.dll
+D:\Programming\C#\ASP\GameStore\GameStore.Api\bin\Debug\net10.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Programming\C#\ASP\GameStore\GameStore.Api\bin\Debug\net10.0\Microsoft.IdentityModel.Logging.dll
+D:\Programming\C#\ASP\GameStore\GameStore.Api\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.dll
+D:\Programming\C#\ASP\GameStore\GameStore.Api\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\Programming\C#\ASP\GameStore\GameStore.Api\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
+D:\Programming\C#\ASP\GameStore\GameStore.Api\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
+D:\Programming\C#\ASP\GameStore\GameStore.Api\bin\Debug\net10.0\BCrypt.Net-Next.dll

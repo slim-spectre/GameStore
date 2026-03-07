@@ -30,8 +30,9 @@ Content-Type: application/json
 
 ###
 
-DELETE http://localhost:5214/games/3
+DELETE http://localhost:5214/games/1
 
 ###
 
 GET http://localhost:5214/genres
+
